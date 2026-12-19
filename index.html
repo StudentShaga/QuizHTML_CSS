@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест: HTML — Inline элементы</title>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-hover: #fff3eb;
+      --border: rgba(227, 79, 38, 0.2);
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --html-orange: #e34f26;
+      --css-blue: #264de4;
+      --accent: #e34f26;
+      --accent-2: #264de4;
+      --accent-soft: rgba(227, 79, 38, 0.12);
+      --code-bg: #1c1917;
+      --code-text: #ffedd5;
+      --correct-bg: rgba(16, 185, 129, 0.14);
+      --correct-border: #10b981;
+      --correct-text: #047857;
+      --wrong-bg: rgba(244, 63, 94, 0.14);
+      --wrong-border: #f43f5e;
+      --wrong-text: #be123c;
+      --hint-bg: rgba(245, 158, 11, 0.14);
+      --hint-border: #f59e0b;
+      --hint-text: #b45309;
+      --shadow: 0 16px 36px rgba(38, 77, 228, 0.09);
+      --watermark-opacity: 0.07;
+      --watermark-filter: saturate(1.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #111524;
+      --surface: rgba(24, 30, 52, 0.9);
+      --surface-hover: rgba(34, 44, 74, 0.96);
+      --border: rgba(56, 189, 248, 0.25);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --html-orange: #ff6b3d;
+      --css-blue: #3b82f6;
+      --accent: #ff6b3d;
+      --accent-2: #3b82f6;
+      --accent-soft: rgba(255, 107, 61, 0.16);
+      --code-bg: #090c16;
+      --code-text: #fed7aa;
+      --correct-bg: rgba(52, 211, 153, 0.16);
+      --correct-border: #34d399;
+      --correct-text: #6ee7b7;
+      --wrong-bg: rgba(251, 113, 133, 0.16);
+      --wrong-border: #fb7185;
+      --wrong-text: #fda4af;
+      --hint-bg: rgba(251, 191, 36, 0.16);
+      --hint-border: #fbbf24;
+      --hint-text: #fde68a;
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.6);
+      --watermark-opacity: 0.08;
+      --watermark-filter: brightness(1.15) contrast(1.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(227, 79, 38, 0.18), transparent 40%),
+        radial-gradient(circle at 92% 88%, rgba(38, 77, 228, 0.18), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 56px;
+      line-height: 1.55;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-logo-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-logo {
+      position: absolute;
+      right: -6%;
+      bottom: -8%;
+      width: min(64vw, 720px);
+      height: auto;
+      opacity: var(--watermark-opacity);
+      filter: var(--watermark-filter);
+      transform: rotate(-8deg);
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .layout {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 272px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--html-orange);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-row img {
+      height: 36px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .brand-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--css-blue);
+    }
+
+    .sidebar h1 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .sidebar p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .score-panel {
+      background: linear-gradient(135deg, rgba(227, 79, 38, 0.12), rgba(38, 77, 228, 0.12));
+      border: 1px solid rgba(38, 77, 228, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .score-panel .label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-panel .value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--html-orange), var(--css-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 2px;
+    }
+
+    .progress-mini { margin-bottom: 18px; }
+
+    .progress-mini-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, var(--html-orange), var(--css-blue));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .q-dots {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .q-dot {
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .q-dot.active {
+      border-color: var(--css-blue);
+      color: var(--text);
+      box-shadow: 0 0 0 2px rgba(38, 77, 228, 0.2);
+    }
+
+    .q-dot.ok {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .q-dot.fail {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .theme-btn {
+      width: 100%;
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--html-orange);
+      color: var(--html-orange);
+    }
+
+    .main-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--css-blue);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9a3412;
+      background: rgba(227, 79, 38, 0.16);
+      border: 1px solid rgba(227, 79, 38, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    [data-theme="dark"] .topic-tag {
+      color: #fdba74;
+      background: rgba(255, 107, 61, 0.22);
+      border-color: rgba(255, 107, 61, 0.5);
+    }
+
+    .hint-toggle {
+      background: transparent;
+      color: var(--hint-text);
+      border: 1px solid var(--hint-border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .hint-toggle:hover { background: var(--hint-bg); }
+
+    .hint-box {
+      display: none;
+      background: var(--hint-bg);
+      border-left: 4px solid var(--hint-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .hint-box.visible { display: block; }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .code-snippet {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-left: 4px solid var(--html-orange);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      white-space: pre;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--css-blue);
+      transform: translateY(-2px);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--html-orange), var(--css-blue));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .option-content { flex: 1; white-space: pre-wrap; }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct-border);
+      color: #052e16;
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      border-left: 4px solid transparent;
+    }
+
+    .feedback-box.visible { display: block; }
+    .feedback-box.correct { background: var(--correct-bg); border-left-color: var(--correct-border); }
+    .feedback-box.wrong { background: var(--wrong-bg); border-left-color: var(--wrong-border); }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--css-blue);
+      color: var(--css-blue);
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--html-orange), var(--css-blue));
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+    }
+
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .results-screen { display: none; text-align: center; }
+    .results-screen.visible { display: block; }
+
+    .results-score {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--html-orange), var(--css-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+    }
+
+    .results-summary { color: var(--text-muted); margin-bottom: 22px; }
+
+    .review-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .review-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .review-status.ok { color: var(--correct-text); font-weight: 700; }
+    .review-status.fail { color: var(--wrong-text); font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-logo-layer" aria-hidden="true">
+    <img class="bg-logo" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20130%22%20width%3D%22240%22%20height%3D%22130%22%3E%3Ctext%20x%3D%2214%22%20y%3D%2228%22%20font-family%3D%22Arial%20Black%2CImpact%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%20fill%3D%22%231c1917%22%3EHTML%3C/text%3E%3Ctext%20x%3D%22128%22%20y%3D%2228%22%20font-family%3D%22Arial%20Black%2CImpact%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%20fill%3D%22%231c1917%22%3ECSS%3C/text%3E%3Cpath%20d%3D%22M16%2038%20L108%2038%20L100%20112%20L62%20124%20L24%20112%20Z%22%20fill%3D%22%23e34f26%22/%3E%3Cpath%20d%3D%22M62%2045%20L100%2045%20L93%20106%20L62%20116%20Z%22%20fill%3D%22%23ef652a%22/%3E%3Cpath%20d%3D%22M36%2058%20L88%2058%20L87%2068%20L48%2068%20L49%2079%20L86%2079%20L83%20104%20L62%20110%20L41%20104%20L40%2093%20L51%2093%20L52%2098%20L62%20101%20L73%2098%20L74%2088%20L39%2088%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M124%2038%20L216%2038%20L208%20112%20L170%20124%20L132%20112%20Z%22%20fill%3D%22%23264de4%22/%3E%3Cpath%20d%3D%22M170%2045%20L208%2045%20L201%20106%20L170%20116%20Z%22%20fill%3D%22%232965f1%22/%3E%3Cpath%20d%3D%22M144%2058%20L196%2058%20L195%2068%20L156%2068%20L157%2079%20L194%2079%20L191%20104%20L170%20110%20L149%20104%20L148%2093%20L159%2093%20L160%2098%20L170%20101%20L181%2098%20L182%2088%20L147%2088%20Z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E" alt="" />
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20130%22%20width%3D%22240%22%20height%3D%22130%22%3E%3Ctext%20x%3D%2214%22%20y%3D%2228%22%20font-family%3D%22Arial%20Black%2CImpact%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%20fill%3D%22%231c1917%22%3EHTML%3C/text%3E%3Ctext%20x%3D%22128%22%20y%3D%2228%22%20font-family%3D%22Arial%20Black%2CImpact%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22900%22%20fill%3D%22%231c1917%22%3ECSS%3C/text%3E%3Cpath%20d%3D%22M16%2038%20L108%2038%20L100%20112%20L62%20124%20L24%20112%20Z%22%20fill%3D%22%23e34f26%22/%3E%3Cpath%20d%3D%22M62%2045%20L100%2045%20L93%20106%20L62%20116%20Z%22%20fill%3D%22%23ef652a%22/%3E%3Cpath%20d%3D%22M36%2058%20L88%2058%20L87%2068%20L48%2068%20L49%2079%20L86%2079%20L83%20104%20L62%20110%20L41%20104%20L40%2093%20L51%2093%20L52%2098%20L62%20101%20L73%2098%20L74%2088%20L39%2088%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M124%2038%20L216%2038%20L208%20112%20L170%20124%20L132%20112%20Z%22%20fill%3D%22%23264de4%22/%3E%3Cpath%20d%3D%22M170%2045%20L208%2045%20L201%20106%20L170%20116%20Z%22%20fill%3D%22%232965f1%22/%3E%3Cpath%20d%3D%22M144%2058%20L196%2058%20L195%2068%20L156%2068%20L157%2079%20L194%2079%20L191%20104%20L170%20110%20L149%20104%20L148%2093%20L159%2093%20L160%2098%20L170%20101%20L181%2098%20L182%2088%20L147%2088%20Z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E" alt="HTML и CSS" />
+        <span class="brand-label">Webmaster •  Inline элементы</span>
+      </div>
+      <h1>Тест: HTML</h1>
+      <p>Каркас страницы, блочные и строчные элементы, атрибуты и теги форматирования.</p>
+
+      <div class="score-panel">
+        <div class="label">Текущий счёт</div>
+        <div class="value" id="scoreBadge">0 / 120</div>
+      </div>
+
+      <div class="progress-mini">
+        <div class="progress-mini-head">
+          <span id="stepText">Вопрос 1 из 12</span>
+          <span id="answeredCount">0/12</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="q-dots" id="qDots"></div>
+      <button class="theme-btn" id="themeToggle" type="button">🌙 Тёмная тема</button>
+    </aside>
+
+    <main class="main-col">
+      <section class="card" id="quizCard">
+        <div class="meta-strip">
+          <span class="topic-tag" id="topicTag">Тема</span>
+          <button class="hint-toggle" id="hintBtn" type="button">💡 Подсказка</button>
+        </div>
+
+        <div class="hint-box" id="hintBox"></div>
+
+        <h2 class="question-text" id="questionText"></h2>
+        <pre class="code-snippet" id="codeSnippet" style="display:none;"></pre>
+
+        <div class="options-grid" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <div class="nav-bar">
+          <button class="nav-btn" id="prevBtn" type="button">← Назад</button>
+          <button class="nav-btn primary" id="nextBtn" type="button">Далее →</button>
+        </div>
+      </section>
+
+      <section class="card results-screen" id="resultsScreen">
+        <h2>Итоги теста по HTML</h2>
+        <div class="results-score" id="finalScore">0 / 120</div>
+        <p class="results-summary" id="finalSummary"></p>
+        <div class="review-list" id="reviewList"></div>
+        <button class="nav-btn primary" id="restartBtn" type="button">↻ Пройти заново</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const baseQuestions = [
+      {
+        topic: "Каркас документа",
+        question: "Какая комбинация в VS Code быстро создаёт базовый каркас HTML-страницы?",
+        code: "",
+        hint: "Вспомните Задание 1 из урока.",
+        options: [
+          { text: "Восклицательный знак и Tab", correct: true, reason: "Верно! Emmet разворачивает ! + Tab в готовый каркас HTML5." },
+          { text: "Ctrl + Alt + H", correct: false, reason: "Неверно. Такой комбинации для генерации каркаса нет." },
+          { text: "Shift + F5", correct: false, reason: "Неверно. Это запуск отладки." },
+          { text: "Ctrl + Shift + P", correct: false, reason: "Неверно. Это палитра команд." }
+        ]
+      },
+      {
+        topic: "Блочные элементы",
+        question: "Какое поведение характерно для блочных элементов (например, h1, h2, p)?",
+        code: "",
+        hint: "Вспомните сравнение «эгоисты vs компанейские ребята».",
+        options: [
+          { text: "Начинаются с новой строки и занимают всю доступную ширину", correct: true, reason: "Верно! Блочные теги всегда встают с новой строки и растягиваются по ширине." },
+          { text: "Всегда помещаются в одной строке без переносов", correct: false, reason: "Неверно. Так ведут себя строчные элементы." },
+          { text: "Работают только внутри тега head", correct: false, reason: "Неверно. Контентные теги размещаются в body." },
+          { text: "Не могут содержать текст", correct: false, reason: "Неверно. Заголовки и абзацы как раз предназначены для текста." }
+        ]
+      },
+      {
+        topic: "Строчные элементы",
+        question: "Какой из перечисленных тегов является строчным (inline)?",
+        code: "",
+        hint: "Он выделяет акцент внутри абзаца, не разрывая строку.",
+        options: [
+          { text: "em", correct: true, reason: "Верно! Тег em выделяет акцент курсивом внутри строки." },
+          { text: "h1", correct: false, reason: "Неверно. h1 — блочный заголовок." },
+          { text: "p", correct: false, reason: "Неверно. p — блочный абзац." },
+          { text: "hr", correct: false, reason: "Неверно. hr — горизонтальный разделитель на новой строке." }
+        ]
+      },
+      {
+        topic: "Атрибуты img",
+        question: "Какие два главных атрибута нужны тегу img?",
+        code: "",
+        hint: "Один указывает путь к файлу, другой — текстовое описание.",
+        options: [
+          { text: "src и alt", correct: true, reason: "Верно! src задаёт источник изображения, а alt — альтернативный текст." },
+          { text: "href и title", correct: false, reason: "Неверно. href используется в ссылках." },
+          { text: "charset и lang", correct: false, reason: "Неверно. Это атрибуты метаданных и документа." },
+          { text: "type и rel", correct: false, reason: "Неверно. Они применяются для других элементов вроде link." }
+        ]
+      },
+      {
+        topic: "Одиночные теги",
+        question: "Какой тег используется для принудительного переноса строки внутри текста?",
+        code: "",
+        hint: "Одиночный тег из Задания 3.",
+        options: [
+          { text: "br", correct: true, reason: "Верно! br создаёт перенос строки без закрывающего тега." },
+          { text: "sub", correct: false, reason: "Неверно. sub — нижний индекс." },
+          { text: "sup", correct: false, reason: "Неверно. sup — верхний индекс." },
+          { text: "small", correct: false, reason: "Неверно. small уменьшает размер текста." }
+        ]
+      },
+      {
+        topic: "Форматирование",
+        question: "В чём разница между физическим (b) и логическим (strong) выделением?",
+        code: "",
+        hint: "Подумайте о смысловой важности фрагмента.",
+        options: [
+          { text: "strong задаёт смысловой акцент, а b меняет только внешний вид", correct: true, reason: "Верно! Логическое форматирование подчёркивает важность фрагмента." },
+          { text: "b работает только в HTML5, а strong — в старом HTML", correct: false, reason: "Неверно. Оба тега относятся к HTML." },
+          { text: "strong делает текст мелким", correct: false, reason: "Неверно. Для мелкого текста есть small." },
+          { text: "Разницы нет вообще", correct: false, reason: "Неверно. Семантика у них разная." }
+        ]
+      },
+      {
+        topic: "Индексы",
+        question: "Как правильно оформить формулу воды  H₂O с маленькой двойкой внизу?",
+        code: "",
+        hint: "Вспомните «Секретный чертёж» и «Книгу заклинаний».",
+        options: [
+          { text: "H<sub>2</sub>O", correct: true, reason: "Верно! Тег sub отвечает за нижний индекс." },
+          { text: "H<sup>2</sup>O", correct: false, reason: "Неверно. sup — это верхний индекс (степень)." },
+          { text: "H<s>2</s>O", correct: false, reason: "Неверно. s зачёркивает текст." },
+          { text: "H<br>2<br>O", correct: false, reason: "Неверно. br переносит строки." }
+        ]
+      },
+      {
+        topic: "Степени",
+        question: "Какой тег нужен для двойки в формуле E=mc²?",
+        code: "",
+        hint: "Индекс должен быть над строкой.",
+        options: [
+          { text: "sup", correct: true, reason: "Верно! sup выводит символ в верхнем индексе." },
+          { text: "sub", correct: false, reason: "Неверно. sub опускает символ вниз." },
+          { text: "u", correct: false, reason: "Неверно. u подчёркивает текст." },
+          { text: "i", correct: false, reason: "Неверно. i задаёт курсив." }
+        ]
+      },
+      {
+        topic: "Зачёркивание",
+        question: "Каким тегом удобнее всего пометить ошибочное значение 500 кг как зачёркнутое?",
+        code: "",
+        hint: "Вспомните работу над ошибками в практической работе.",
+        options: [
+          { text: "s", correct: true, reason: "Верно! Тег s отображает текст перечёркнутым." },
+          { text: "hr", correct: false, reason: "Неверно. hr рисует горизонтальную линию." },
+          { text: "meta", correct: false, reason: "Неверно. meta хранит служебные данные." },
+          { text: "title", correct: false, reason: "Неверно. title задаёт заголовок вкладки." }
+        ]
+      },
+      {
+        topic: "Кодировка и голова",
+        question: "Где в HTML-документе размещают meta charset=\"utf-8\" и title?",
+        code: "",
+        hint: "Это «голова» страницы.",
+        options: [
+          { text: "Внутри тега head", correct: true, reason: "Верно! Метаданные и заголовок вкладки находятся в head." },
+          { text: "Внутри тега hr", correct: false, reason: "Неверно. hr — пустой разделитель." },
+          { text: "После закрывающего html", correct: false, reason: "Неверно. Весь документ должен быть внутри html." },
+          { text: "Внутри тега small", correct: false, reason: "Неверно." }
+        ]
+      },
+      {
+        topic: "Разделитель",
+        question: "Какой HTML-тег рисует горизонтальную линию-разделитель между блоками?",
+        code: "",
+        hint: "Это одиночный тег, ему не нужен закрывающий тег.",
+        options: [
+          { text: "hr", correct: true, reason: "Верно! Тег hr создаёт тематический горизонтальный разделитель." },
+          { text: "br", correct: false, reason: "Неверно. br делает перенос строки, а не линию." },
+          { text: "p", correct: false, reason: "Неверно. p обозначает абзац." },
+          { text: "span", correct: false, reason: "Неверно. span — строчный контейнер." }
+        ]
+      },
+      {
+        topic: "Мелкий текст",
+        question: "Какой HTML-тег используют для приписок, сносок и мелкого текста?",
+        code: "",
+        hint: "Название тега буквально переводится как «маленький».",
+        options: [
+          { text: "small", correct: true, reason: "Верно! Тег small уменьшает размер текста для примечаний и сносок." },
+          { text: "sub", correct: false, reason: "Неверно. sub опускает символ в нижний индекс." },
+          { text: "mark", correct: false, reason: "Неверно. mark подсвечивает текст маркером." },
+          { text: "h2", correct: false, reason: "Неверно. h2 — подзаголовок." }
+        ]
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuiz() {
+      return shuffleArray(baseQuestions).map(q => ({ ...q, options: shuffleArray(q.options) }));
+    }
+
+    let questions = buildQuiz();
+    let currentIndex = 0;
+    const userAnswers = new Array(questions.length).fill(null);
+
+    const scoreBadge = document.getElementById("scoreBadge");
+    const themeToggle = document.getElementById("themeToggle");
+    const stepText = document.getElementById("stepText");
+    const answeredCount = document.getElementById("answeredCount");
+    const progressFill = document.getElementById("progressFill");
+    const qDots = document.getElementById("qDots");
+    const quizCard = document.getElementById("quizCard");
+    const topicTag = document.getElementById("topicTag");
+    const hintBtn = document.getElementById("hintBtn");
+    const hintBox = document.getElementById("hintBox");
+    const questionText = document.getElementById("questionText");
+    const codeSnippet = document.getElementById("codeSnippet");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultsScreen = document.getElementById("resultsScreen");
+    const finalScore = document.getElementById("finalScore");
+    const finalSummary = document.getElementById("finalSummary");
+    const reviewList = document.getElementById("reviewList");
+    const restartBtn = document.getElementById("restartBtn");
+
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Тёмная тема" : "☀ Светлая тема";
+    });
+
+    hintBtn.addEventListener("click", () => hintBox.classList.toggle("visible"));
+
+    function renderDots() {
+      qDots.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = idx + 1;
+        if (idx === currentIndex) dot.classList.add("active");
+        const chosen = userAnswers[idx];
+        if (chosen !== null) dot.classList.add(q.options[chosen].correct ? "ok" : "fail");
+        dot.addEventListener("click", () => {
+          resultsScreen.classList.remove("visible");
+          quizCard.style.display = "block";
+          currentIndex = idx;
+          renderQuestion();
+        });
+        qDots.appendChild(dot);
+      });
+    }
+
+    function updateMeta() {
+      let correct = 0, answered = 0;
+      userAnswers.forEach((ans, i) => {
+        if (ans !== null) {
+          answered++;
+          if (questions[i].options[ans].correct) correct++;
+        }
+      });
+      scoreBadge.textContent = `${correct * 10} / ${questions.length * 10}`;
+      stepText.textContent = `Вопрос ${currentIndex + 1} из ${questions.length}`;
+      answeredCount.textContent = `${answered}/${questions.length}`;
+      progressFill.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      renderDots();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const chosen = userAnswers[currentIndex];
+
+      topicTag.textContent = q.topic;
+      questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+      hintBox.textContent = q.hint;
+      hintBox.classList.remove("visible");
+
+      if (q.code && q.code.trim()) {
+        codeSnippet.style.display = "block";
+        codeSnippet.textContent = q.code;
+      } else {
+        codeSnippet.style.display = "none";
+      }
+
+      optionsList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = letters[idx];
+
+        const content = document.createElement("div");
+        content.className = "option-content";
+        content.textContent = opt.text;
+
+        btn.appendChild(letter);
+        btn.appendChild(content);
+
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (opt.correct) btn.classList.add("correct");
+          else if (idx === chosen) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => {
+            userAnswers[currentIndex] = idx;
+            renderQuestion();
+          });
+        }
+        optionsList.appendChild(btn);
+      });
+
+      if (chosen !== null) {
+        const selected = q.options[chosen];
+        feedbackBox.textContent = selected.reason;
+        feedbackBox.className = "feedback-box visible " + (selected.correct ? "correct" : "wrong");
+      } else {
+        feedbackBox.className = "feedback-box";
+        feedbackBox.textContent = "";
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === questions.length - 1 ? "Завершить ✓" : "Далее →";
+      updateMeta();
+    }
+
+    prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
+      else showResults();
+    });
+
+    function showResults() {
+      quizCard.style.display = "none";
+      resultsScreen.classList.add("visible");
+      let correct = 0;
+      reviewList.innerHTML = "";
+      questions.forEach((q, i) => {
+        const chosen = userAnswers[i];
+        const ok = chosen !== null && q.options[chosen].correct;
+        if (ok) correct++;
+        const row = document.createElement("div");
+        row.className = "review-item";
+        row.innerHTML = `<span>${i + 1}. ${q.topic}</span><span class="review-status ${ok ? "ok" : "fail"}">${chosen === null ? "Без ответа" : ok ? "✓ +10" : "✕ 0"}</span>`;
+        reviewList.appendChild(row);
+      });
+      finalScore.textContent = `${correct * 10} / ${questions.length * 10}`;
+      finalSummary.textContent = `Правильных ответов: ${correct} из ${questions.length} по теме «HTML (Урок 3)».`;
+    }
+
+    restartBtn.addEventListener("click", () => {
+      questions = buildQuiz();
+      userAnswers.fill(null);
+      currentIndex = 0;
+      resultsScreen.classList.remove("visible");
+      quizCard.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
